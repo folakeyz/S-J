@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>S & J Daraka Limited</title>
+    <style>
+      :root {
+        --accent: #161c62; /* Nigerian green */
+        --accent-2: #128c7e;
+        --ink: #1f2937; /* gray-800 */
+        --ink-2: #4b5563; /* gray-600 */
+        --muted: #6b7280; /* gray-500 */
+        --line: #e5e7eb; /* gray-200 */
+        --bg: #ffffff;
+        --bg-soft: #f9fafb; /* gray-50 */
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, Ubuntu,
+          "Helvetica Neue", Arial, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+
+      /* Container */
+      .wrap {
+        max-width: 1140px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Navbar */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: saturate(120%) blur(6px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 64px;
+      }
+      .brand {
+        font-weight: 900;
+        letter-spacing: 0.3px;
+        color: #111;
+      }
+      .brand span {
+        color: var(--accent);
+      }
+      .menu {
+        display: none;
+        gap: 24px;
+      }
+      .menu a {
+        font-weight: 600;
+        color: var(--ink-2);
+      }
+      .cta {
+        display: none;
+        background: var(--accent);
+        color: #fff;
+        padding: 10px 14px;
+        border-radius: 8px;
+        font-weight: 700;
+      }
+      @media (min-width: 768px) {
+        .menu {
+          display: flex;
+        }
+        .cta {
+          display: inline-block;
+        }
+      }
+
+      /* Banner Carousel */
+      .banner {
+        position: relative;
+        overflow: hidden;
+        height: 56vh;
+        min-height: 420px;
+        max-height: 660px;
+        background: #000;
+      }
+      .slides {
+        display: flex;
+        width: 100%;
+        transition: transform 0.6s ease-in-out;
+        height: 100%;
+      }
+      .slide {
+        min-width: 100%;
+        height: 100%;
+        position: relative;
+      }
+      .slide img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: brightness(72%);
+      }
+      .caption {
+        position: absolute;
+        bottom: 12%;
+        left: 6%;
+        right: 6%;
+        color: #fff;
+        max-width: 760px;
+      }
+      .caption h1 {
+        font-size: 36px;
+        line-height: 1.15;
+        margin: 0 0 12px;
+        font-weight: 900;
+      }
+      .caption p {
+        font-size: 18px;
+        margin: 0 0 20px;
+        color: #e7ecea;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--accent);
+        color: #fff;
+        padding: 12px 18px;
+        border-radius: 10px;
+        font-weight: 700;
+        border: none;
+      }
+      .btn.outline {
+        background: transparent;
+        border: 2px solid #fff;
+        color: #fff;
+      }
+      .ctrl {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid var(--line);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        width: 40px;
+        height: 40px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .ctrl:hover {
+        background: #fff;
+      }
+      .ctrl.prev {
+        left: 14px;
+      }
+      .ctrl.next {
+        right: 14px;
+      }
+      .dots {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 12px;
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        cursor: pointer;
+      }
+      .dot.active {
+        background: #fff;
+      }
+
+      /* Trust strip */
+      .trust {
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+        background: #fff;
+      }
+      .trust .grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(2, 1fr);
+        text-align: center;
+        padding: 22px 0;
+      }
+      .trust .k {
+        font-size: 28px;
+        font-weight: 900;
+        color: #111;
+      }
+      .trust .s {
+        font-size: 11px;
+        color: var(--muted);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+      @media (min-width: 768px) {
+        .trust .grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+
+      /* Sections */
+      section {
+        padding: 72px 0;
+      }
+      h2.section-title {
+        font-size: 34px;
+        margin: 0 0 28px;
+        text-align: center;
+      }
+      .grid-3 {
+        display: grid;
+        gap: 24px;
+      }
+      @media (min-width: 768px) {
+        .grid-3 {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+
+      /* Cards */
+      .card {
+        background: #fff;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.04);
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 999px;
+        background: #e9f7ef;
+        color: var(--accent);
+        font-weight: 800;
+        margin-bottom: 10px;
+      }
+
+      /* Values */
+      .values .card h3 {
+        margin-top: 0;
+      }
+
+      /* Team */
+      .team .card h3 {
+        margin-top: 0;
+        margin-bottom: 4px;
+      }
+      .role {
+        color: var(--accent);
+        font-weight: 700;
+      }
+      .bullets {
+        margin: 12px 0 0 18px;
+        color: var(--ink-2);
+      }
+
+      /* Gallery */
+      .gallery-grid {
+        display: grid;
+        gap: 16px;
+      }
+      @media (min-width: 640px) {
+        .gallery-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 1024px) {
+        .gallery-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      .shot {
+        overflow: hidden;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: #fff;
+      }
+      .shot img {
+        display: block;
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+      .shot:hover img {
+        transform: scale(1.05);
+      }
+      .caption-sm {
+        padding: 10px 12px;
+        font-size: 14px;
+        color: var(--ink-2);
+      }
+
+      /* Contact */
+      .contact .grid {
+        display: grid;
+        gap: 24px;
+      }
+      @media (min-width: 900px) {
+        .contact .grid {
+          grid-template-columns: 1.2fr 1fr;
+        }
+      }
+      .field {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+      }
+      .submit {
+        background: var(--accent);
+        color: #fff;
+        border: none;
+        padding: 12px 16px;
+        border-radius: 10px;
+        font-weight: 800;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--bg-soft);
+        border-top: 1px solid var(--line);
+        padding: 26px 0;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <nav class="nav">
+      <div class="wrap row">
+        <div class="row">
+          <a href="#home" class="brand">S &amp; J <span>DARAKA</span></a>
+        </div>
+        <div class="menu">
+          <a href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#values">Values</a>
+          <a href="#team">Team</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a href="#contact" class="cta">Contact</a>
+      </div>
+    </nav>
+
+    <!-- Banner Carousel (Hero) -->
+    <header class="banner" id="home">
+      <div class="slides" id="bannerSlides">
+        <div class="slide">
+          <img
+            alt="Civil Works"
+            src="./assets/infra.webp"
+          />
+          <div class="caption">
+            <h1>Infrastructure &amp; Civil Works</h1>
+            <p>
+              Delivering durable, efficient construction solutions for public
+              and industrial projects.
+            </p>
+            <a href="#services" class="btn">Our Services</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img
+            alt="Oil Platform"
+            src="./assets/oil.avif"
+          />
+          <div class="caption">
+            <h1>Oil &amp; Gas Operations</h1>
+            <p>
+              Trusted expertise in pipeline integrity management and oil spill
+              remediation.
+            </p>
+            <a href="#about" class="btn outline">Learn More</a>
+          </div>
+        </div>
+        <div class="slide">
+          <img
+            alt="Environmental Remediation"
+            src="./assets/env.jpg"
+          />
+          <div class="caption">
+            <h1>Environmental Remediation</h1>
+            <p>
+              Committed to a cleaner, safer and sustainable environment across
+              communities.
+            </p>
+            <a href="#contact" class="btn">Get in Touch</a>
+          </div>
+        </div>
+      </div>
+      <button class="ctrl prev" id="prevBtn" aria-label="Previous">‹</button>
+      <button class="ctrl next" id="nextBtn" aria-label="Next">›</button>
+      <div class="dots" id="dots" aria-label="carousel dots"></div>
+    </header>
+
+    <!-- TRUST STRIP -->
+    <section class="trust">
+      <div class="wrap grid">
+        <div>
+          <div class="k">30+ yrs</div>
+          <div class="s">Leadership Experience</div>
+        </div>
+        <div>
+          <div class="k">HSE</div>
+          <div class="s">Safety First Delivery</div>
+        </div>
+        <div>
+          <div class="k">Multi‑disciplinary</div>
+          <div class="s">Oil &amp; Gas • Civil</div>
+        </div>
+        <div>
+          <div class="k">Nigeria‑based</div>
+          <div class="s">Lagos HQ</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT (Vision / Mission / Intro) -->
+    <section id="about">
+      <div class="wrap grid-3">
+        <div>
+          <h2 class="section-title" style="text-align: left">Vision</h2>
+          <p>
+            To be a foremost, wholly‑owned Nigerian company recognised for
+            world‑class service delivery in the oil &amp; gas
+            industry—especially in crude‑oil spill mitigation and
+            remediation—while minimising environmental impact.
+          </p>
+        </div>
+        <div>
+          <h2 class="section-title" style="text-align: left">Mission</h2>
+          <p>
+            We protect the environment, communities and infrastructure through
+            technology, efficient processes and a highly skilled
+            workforce—delivering exceptional results with the highest standards
+            of safety and sustainability.
+          </p>
+        </div>
+        <div>
+          <h2 class="section-title" style="text-align: left">Introduction</h2>
+          <p>
+            Founded in 2024, S &amp; J DARAKA LIMITED is dedicated to
+            environmental stewardship and infrastructure maintenance. We
+            specialise in oil‑spill clean‑up and remediation, pipeline
+            maintenance and civil engineering works.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" style="background: var(--bg-soft)">
+      <div class="wrap">
+        <h2 class="section-title">Our Services</h2>
+        <div class="grid-3">
+          <div class="card">
+            <div class="chip">01</div>
+            <h3>Oil Spill Clean‑up &amp; Remediation</h3>
+            <p>
+              Swift response and remediation using proven techniques to minimise
+              environmental impact and restore affected sites.
+            </p>
+          </div>
+          <div class="card">
+            <div class="chip">02</div>
+            <h3>Pipeline Maintenance</h3>
+            <p>
+              Inspection, integrity management, repair and preventive
+              maintenance for safe, efficient pipeline operations.
+            </p>
+          </div>
+          <div class="card">
+            <div class="chip">03</div>
+            <h3>General Civil Works</h3>
+            <p>
+              Site preparation, excavation, construction and infrastructure
+              delivery for industrial and public projects.
+            </p>
+          </div>
+        </div>
+
+        <!-- Extended capabilities + Why Us -->
+        <div
+          class="grid-3"
+          style="margin-top: 28px; grid-template-columns: 1fr 1fr"
+        >
+          <div class="card">
+            <h3>Additional Capabilities</h3>
+            <ul style="margin: 10px 0 0 18px; color: var(--ink-2)">
+              <li>Environmental maintenance services</li>
+              <li>Maritime consultancy services</li>
+              <li>Hospitality management services</li>
+              <li>Special projects &amp; construction services</li>
+              <li>Logistics &amp; special transportation</li>
+              <li>General supplies &amp; services</li>
+              <li>Dredging &amp; water works</li>
+              <li>Waste management services</li>
+              <li>Exploration services</li>
+              <li>Water supply &amp; reticulation services</li>
+            </ul>
+          </div>
+          <div
+            class="card"
+            style="background: linear-gradient(135deg, #f0fff4, #f3faf7)"
+          >
+            <h3>Why Clients Choose Us</h3>
+            <ul style="margin: 10px 0 0 18px; color: var(--ink-2)">
+              <li>Rapid mobilisation and disciplined execution</li>
+              <li>Safety‑first culture and regulatory compliance</li>
+              <li>Experienced multi‑disciplinary team</li>
+              <li>Partnership mindset and clear communication</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VALUES -->
+    <section id="values">
+      <div class="wrap">
+        <h2 class="section-title">Core Values</h2>
+        <div class="grid-3 values">
+          <div class="card">
+            <h3>Environmental Responsibility</h3>
+            <p>
+              We protect and preserve the environment across all operations.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Safety</h3>
+            <p>Zero‑harm culture with rigorous HSE practices and compliance.</p>
+          </div>
+          <div class="card">
+            <h3>Integrity</h3>
+            <p>Ethical, transparent and accountable in every engagement.</p>
+          </div>
+          <div class="card">
+            <h3>Innovation</h3>
+            <p>Practical ingenuity to solve complex field challenges.</p>
+          </div>
+          <div class="card">
+            <h3>Excellence</h3>
+            <p>Consistent, high‑quality delivery that exceeds expectations.</p>
+          </div>
+          <div class="card">
+            <h3>Collaboration</h3>
+            <p>We partner with clients and communities for shared success.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" style="background: var(--bg-soft)">
+      <div class="wrap team">
+        <h2 class="section-title">Leadership</h2>
+        <div class="grid-3" style="grid-template-columns: 1fr 1fr">
+          <article class="card">
+            <h3>Chief Charles Omodibo</h3>
+            <div class="role">Managing Director / CEO</div>
+            <p style="margin-top: 8px">
+              A unique blend of academic prowess and practical expertise with
+              decades of hands‑on experience in maritime consultancy and
+              pipeline maintenance.
+            </p>
+            <p style="margin-top: 6px; font-style: italic">
+              Bringing over thirty (30) years of extensive experience in various
+              sectors, supplemented by certifications and awards that reflect a
+              commitment to excellence and continuous professional development.
+            </p>
+            <ul class="bullets">
+              <li>B.A. (Hons.) History &amp; Strategic Studies</li>
+              <li>Diploma in Law; LLB (in view)</li>
+              <li>
+                ROW contractor providing pipeline maintenance to Nigerian Gas
+                Company (NNPC Group)
+              </li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Jennifer Olerhe Omodibo</h3>
+            <div class="role">Director / Company Secretary</div>
+            <p style="margin-top: 8px">
+              Strategic leader combining communication expertise and technical
+              acumen to drive organisational performance and collaboration.
+            </p>
+            <ul class="bullets">
+              <li>B.Sc. (Hons.) Mass Communication</li>
+              <li>
+                ICT certifications in Project Management &amp; Cybersecurity
+              </li>
+              <li>10+ years’ experience across diverse capacities</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY GRID -->
+    <section id="gallery">
+      <div class="wrap">
+        <h2 class="section-title">Field Gallery</h2>
+        <div class="gallery-grid">
+          <figure class="shot">
+            <img
+              alt="Offshore production asset"
+              src="./assets/offshore.webp"
+            />
+            <figcaption class="caption-sm">
+              Offshore production asset
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              alt="Pipeline inspection & integrity"
+              src="./assets/pipeline.webp"
+            />
+            <figcaption class="caption-sm">
+              Pipeline inspection &amp; integrity
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              alt="Welding & fabrication"
+              src="./assets/welding.jpg"
+            />
+            <figcaption class="caption-sm">
+              Welding &amp; fabrication
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              alt="Civil & infrastructure works"
+              src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?q=80&w=1600&auto=format&fit=crop"
+            />
+            <figcaption class="caption-sm">
+              Civil &amp; infrastructure works
+            </figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              alt="Lagos operations base"
+              src="./assets/lagos.jpg"
+            />
+            <figcaption class="caption-sm">Lagos operations base</figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              alt="HSE briefing in progress"
+              src="./assets/hse.webp"
+            />
+            <figcaption class="caption-sm">HSE briefing in progress</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact" style="background: var(--bg-soft)">
+      <div class="wrap grid">
+        <div>
+          <h2 class="section-title" style="text-align: left">Get in Touch</h2>
+          <p style="color: var(--ink-2); max-width: 640px">
+            We’re ready to support your environmental, pipeline and civil works
+            projects. Reach us via the details below.
+          </p>
+          <div style="margin-top: 10px; color: var(--ink-2)">
+            <strong>Phone:</strong>
+            <a href="tel:+2347047379969">07047379969</a> •
+            <a href="tel:+2348052557963">08052557963</a> •
+            <a href="tel:+2348022969043">08022969043</a>
+          </div>
+          <div style="margin-top: 6px">
+            <strong>Email:</strong>
+            <a href="mailto:ca.omodibo@gmail.com">ca.omodibo@gmail.com</a>
+          </div>
+          <div style="margin-top: 6px">
+            <strong>Address:</strong> 77, Makinde Street, Mafoluku, Off Airport
+            Road, Lagos.
+          </div>
+          <div style="margin-top: 10px">
+            <a
+              href="https://wa.me/2347047379969"
+              target="_blank"
+              rel="noreferrer"
+              class="btn"
+              style="background: var(--accent-2)"
+              >Chat on WhatsApp</a
+            >
+          </div>
+        </div>
+        <form
+          onsubmit="event.preventDefault(); alert('Thanks! This is a static demo form. Hook it to your backend/EmailJS.');"
+          class="card"
+        >
+          <div style="display: grid; gap: 12px; grid-template-columns: 1fr 1fr">
+            <input class="field" placeholder="Full name" required />
+            <input
+              class="field"
+              type="email"
+              placeholder="Email address"
+              required
+            />
+          </div>
+          <input
+            class="field"
+            placeholder="Phone number"
+            style="margin-top: 12px"
+          />
+          <textarea
+            class="field"
+            rows="5"
+            placeholder="Message"
+            style="margin-top: 12px"
+            required
+          ></textarea>
+          <button class="submit" type="submit" style="margin-top: 12px">
+            Send Message
+          </button>
+          <p style="color: var(--muted); font-size: 12px; margin-top: 6px">
+            By submitting, you agree to our respectful use of your contact
+            information solely to respond to your enquiry.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div
+        class="wrap"
+        style="display: grid; gap: 12px; grid-template-columns: 1fr"
+      >
+        <div>
+          © <span id="yr"></span> S &amp; J DARAKA LIMITED. All rights reserved.
+        </div>
+        <div style="font-size: 14px">
+          HSE‑first • Quality‑driven • Client‑centric
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Footer year
+      document.getElementById("yr").textContent = new Date().getFullYear();
+
+      // Banner Carousel (auto + controls + dots + swipe)
+      (function () {
+        const track = document.getElementById("bannerSlides");
+        const slides = Array.from(track.children);
+        const prev = document.getElementById("prevBtn");
+        const next = document.getElementById("nextBtn");
+        const dotsWrap = document.getElementById("dots");
+        let index = 0;
+        let timer;
+
+        slides.forEach((_, i) => {
+          const d = document.createElement("button");
+          d.className = "dot" + (i === 0 ? " active" : "");
+          d.setAttribute("aria-label", "Go to slide " + (i + 1));
+          d.addEventListener("click", () => go(i));
+          dotsWrap.appendChild(d);
+        });
+
+        const dots = Array.from(dotsWrap.children);
+
+        function update() {
+          track.style.transform = `translateX(${-index * 100}%)`;
+          dots.forEach((el, i) => el.classList.toggle("active", i === index));
+        }
+        function go(i) {
+          index = (i + slides.length) % slides.length;
+          update();
+          restart();
+        }
+        function nextSlide() {
+          go(index + 1);
+        }
+        function prevSlide() {
+          go(index - 1);
+        }
+        function start() {
+          timer = setInterval(nextSlide, 6000);
+        }
+        function stop() {
+          clearInterval(timer);
+        }
+        function restart() {
+          stop();
+          start();
+        }
+
+        next.addEventListener("click", nextSlide);
+        prev.addEventListener("click", prevSlide);
+        track.addEventListener("mouseenter", stop);
+        track.addEventListener("mouseleave", start);
+
+        // basic swipe
+        let startX = 0;
+        let dx = 0;
+        track.addEventListener("touchstart", (e) => {
+          startX = e.touches[0].clientX;
+          stop();
+        });
+        track.addEventListener("touchmove", (e) => {
+          dx = e.touches[0].clientX - startX;
+        });
+        track.addEventListener("touchend", () => {
+          if (dx > 40) prevSlide();
+          else if (dx < -40) nextSlide();
+          start();
+          dx = 0;
+        });
+
+        start();
+      })();
+    </script>
+  </body>
+</html>
